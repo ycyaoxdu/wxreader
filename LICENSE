@@ -1,0 +1,99 @@
+wxreader 个人学习许可协议 1.0
+
+版权所有 © 2026 ycyaoxdu。保留未明确授予的权利。
+
+一、适用范围
+
+本协议适用于权利人有权许可的 wxreader 原创代码、文档、图标及其编译产物中的
+相应部分。第三方软件、字体和其他资源仍适用各自的许可。本协议不授予任何
+商标、电子书、账号或在线服务的使用权。
+
+二、允许的使用
+
+仅限自然人以个人身份，为自己的非商业学习、研究和测试目的，下载、复制、
+编译、安装、运行和私下修改本软件。该许可为非独占、不可转让且不可再许可。
+请在副本及修改版本中保留本协议和版权声明。
+
+三、使用限制
+
+未经权利人事先书面许可，不得对本软件或其修改版本进行下列使用：
+
+1. 任何直接或间接的商业使用，包括销售、出租、收费服务、广告变现、
+   商业产品集成或用于履行有偿工作。
+2. 以公司、学校、非营利组织或其他机构的名义或为其利益使用，包括内部
+   部署和集体教学，即使不收费。
+3. 向他人分发、发布、转许可或提供托管服务，包括分发安装包。
+
+本协议不限制适用法律规定不得限制的权利，也不影响代码托管平台依其服务条款
+明确授予的权利，例如在 GitHub 上查看和复刻公开仓库。
+
+四、免责声明
+
+本项目为独立开发的非官方工具，与腾讯及微信读书无隶属或合作关系，未获其
+官方认可。请仅使用有权访问的内容，并遵守适用法律和相关服务条款。
+
+在适用法律允许的范围内，本软件按现状提供，不作任何明示或默示保证。
+权利人不保证软件持续可用、无错误或数据不会丢失，对因使用或无法使用本软件
+造成的损失不承担责任。请自行备份重要文件。
+
+五、终止
+
+违反本协议时，本协议授予的许可自动终止。除依法或另获授权的情形外，
+使用者应停止使用本软件。中英文文本如有不一致，以中文文本为准。
+
+---
+
+wxreader Personal Study License 1.0
+
+Copyright © 2026 ycyaoxdu. All rights not expressly granted are reserved.
+
+1. Scope
+
+This license covers the original wxreader code, documentation, icons and
+corresponding portions of compiled builds that the rights holder may license.
+Third-party software, fonts and other resources remain subject to their own
+licenses. This license grants no rights to trademarks, books, accounts or
+online services.
+
+2. Permitted use
+
+Only individuals acting in a personal capacity may download, copy, build,
+install, run and privately modify the software solely for their own
+noncommercial study, research and testing. This license is nonexclusive,
+nontransferable and nonsublicensable. Keep this license and the copyright
+notice in all copies and modified versions.
+
+3. Restrictions
+
+Without prior written permission from the rights holder, you may not use the
+software or modified versions in any of the following ways:
+
+1. Direct or indirect commercial use, including sales, rentals, paid services,
+   advertising revenue, integration into commercial products or paid work.
+2. Use on behalf of or for the benefit of a company, school, nonprofit or
+   other organization, including internal deployment and classroom use,
+   even when no fee is charged.
+3. Distribution, publication, sublicensing or hosting for others, including
+   distribution of installers.
+
+Nothing here restricts rights that applicable law makes nonwaivable or
+affects rights expressly granted by the hosting platform's terms, such as
+viewing and forking a public repository on GitHub.
+
+4. Disclaimer
+
+This is an independent, unofficial project. It is not affiliated with,
+partnered with or endorsed by Tencent or Weixin Read. Access only content
+you are authorized to use. Follow applicable laws and service terms.
+
+To the extent permitted by applicable law, the software is provided as is,
+without express or implied warranties. The rights holder does not guarantee
+availability, error-free operation or data preservation and disclaims
+liability for losses arising from use of or inability to use the software.
+Back up important files.
+
+5. Termination
+
+The permissions granted by this license terminate automatically upon breach.
+Stop using the software unless otherwise authorized by law or separate
+permission. The Chinese text prevails if the two versions differ.

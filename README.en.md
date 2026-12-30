@@ -4,6 +4,12 @@
 
 Read EPUB, PDF and TXT files offline or open Weixin Read in a separate window. The desktop app uses Tauri 2 and the system WebKit engine on macOS.
 
+## License and disclaimer
+
+**For individual study, research and testing only. Commercial use is prohibited.** Organizational use and redistribution of source code, modified versions or installers require prior written permission. See the [Personal Study License](./LICENSE). Third-party components retain their own licenses.
+
+This unofficial project is independent of Tencent and Weixin Read and has no partnership with or endorsement from them. Use only content you are authorized to access, follow the relevant service terms and back up important files. The software is provided as is, without guarantees of availability or data preservation.
+
 ## Reading
 
 In Finder, right-click an EPUB and choose **Open With → 微信读书** to import and read it. Your existing default reader stays selected.

@@ -20,6 +20,7 @@
   "bundle": {
     "active": true,
     "targets": ["app"],
+    "resources": { "../LICENSE": "LICENSE.txt" },
     "icon": ["icons/icon.icns", "icons/icon.png", "icons/icon.ico"],
     "macOS": { "minimumSystemVersion": "13.0", "signingIdentity": "-" }
   }
