@@ -1,0 +1,15 @@
+{
+  "identifier": "local-books",
+  "description": "Only the bundled reader may access selected files and its private bookshelf.",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:default",
+    "dialog:allow-open",
+    "dialog:allow-confirm",
+    "fs:allow-mkdir",
+    "fs:allow-read-dir",
+    "fs:allow-read-file",
+    "fs:allow-remove",
+    { "identifier": "fs:scope", "allow": ["$APPDATA/books", "$APPDATA/books/*"] }
+  ]
+}

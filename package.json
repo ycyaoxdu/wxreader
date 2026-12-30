@@ -1,0 +1,47 @@
+{
+  "name": "wx-read",
+  "description": "Weixin Read desktop client and offline bookshelf",
+  "version": "0.3.0",
+  "repository": "https://github.com/ycyaoxdu/wxreader.git",
+  "keywords": [
+    "wechat",
+    "weixin",
+    "read",
+    "typescript",
+    "tauri",
+    "epub",
+    "pdf"
+  ],
+  "scripts": {
+    "dev": "vite --host localhost --port 1420 --strictPort",
+    "start": "node scripts/tauri.mjs dev",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint src && prettier --check src",
+    "pack-mac": "node scripts/tauri.mjs build --bundles app",
+    "pack-win": "node scripts/tauri.mjs build --bundles nsis",
+    "tauri": "node scripts/tauri.mjs"
+  },
+  "devDependencies": {
+    "eslint": "^10.0.0",
+    "prettier": "^3.5.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.0.0",
+    "@tauri-apps/cli": "^2.13.1",
+    "vite": "^7.3.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@tauri-apps/plugin-fs": "^2.8.0",
+    "fflate": "^0.8.2",
+    "pdfjs-dist": "5.7.284"
+  },
+  "private": true,
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 120
+  }
+}

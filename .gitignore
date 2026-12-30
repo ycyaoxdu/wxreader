@@ -1,0 +1,8 @@
+/node_modules/
+/dist/
+/public/pdf/
+/src-tauri/gen/
+/src-tauri/target/
+.env
+.env.local
+.DS_Store

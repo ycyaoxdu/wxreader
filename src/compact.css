@@ -1,0 +1,94 @@
+/* Search results occupy the entire header while a search is active. */
+.wr_index_page_wrapper:has(> .wr_index_page_header_wrapper:not(.wr_index_page_header_wrapper_searching)) {
+  padding-top: 80px !important;
+
+  .wr_index_page_header_search_tags_wrapper {
+    display: none !important;
+  }
+
+  .wr_index_page_header_wrapper {
+    height: 80px !important;
+    background: transparent !important;
+  }
+
+  .wr_index_page_header_inner_wrapper {
+    max-width: min(1144px, 100% - 56px) !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 28px !important;
+    height: 100% !important;
+  }
+
+  .wr_index_page_header_wrapper_title {
+    flex: 0 0 120px !important;
+    margin: 0 !important;
+    background-position: center !important;
+    background-size: contain !important;
+  }
+
+  .wr_index_page_header_search_wrapper {
+    min-width: 0 !important;
+    background: transparent !important;
+  }
+
+  @media (max-width: 540px) {
+    .wr_index_page_header_wrapper_title {
+      display: none !important;
+    }
+  }
+}
+
+.wr_index_page_header_wrapper_searching .wr_index_page_header_wrapper_title {
+  display: none !important;
+}
+
+.wr_suggestion_card_content_reason {
+  display: none !important;
+}
+
+.wr_index_page_top_section_wrapper {
+  padding-top: 0 !important;
+}
+
+.wr_index_page_rank_list_wrapper {
+  margin-top: 12px !important;
+}
+
+.wr_index_page_top_section_content_suggestions {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+
+  @media (max-width: 920px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  @media (max-width: 420px) {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.wr_suggestion_card_wrapper {
+  width: auto !important;
+  height: auto !important;
+  padding: 22px 16px !important;
+  margin: 0 !important;
+}
+
+.wr_suggestion_card_content_info {
+  margin-top: 16px !important;
+  max-width: 100% !important;
+}
+
+/* Preserve the reader's pagination geometry and keyboard focus. */
+@media (hover: hover) and (pointer: fine) {
+  .readerControls:not(:hover, :focus-within) {
+    opacity: 0.16 !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .readerControls {
+      transition: opacity 160ms ease !important;
+    }
+  }
+}

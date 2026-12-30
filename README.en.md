@@ -1,0 +1,30 @@
+# Weixin Read Desktop
+
+[中文](./README.md) | **English**
+
+Read EPUB, PDF and TXT files offline or open Weixin Read in a separate window. The desktop app uses Tauri 2 and the system WebKit engine on macOS.
+
+## Reading
+
+In Finder, right-click an EPUB and choose **Open With → 微信读书** to import and read it. Your existing default reader stays selected.
+
+Drop EPUB, PDF or TXT files into the window or use **⌘ O**. A single import opens immediately. Multiple imports appear on the local shelf. The reader saves your place and keeps a private copy of each book. Removing it from the shelf leaves the original file intact.
+
+- Use **⌘ 1** for the local shelf, **⌘ 2** for Weixin Read and **⌘ Shift L** to toggle compact mode online. On Windows use Ctrl in place of Command.
+- In the local reader, use the left and right arrow keys to change sections or PDF pages. Press Escape to return to the shelf.
+- Use unencrypted files up to 256 MiB. EPUB uses simplified text and image layout. Publisher scripts and styles are ignored. PDF pages render locally. TXT supports UTF-8 and GB18030.
+
+On macOS, copies are kept in `~/Library/Application Support/com.electron.wx-read/books/`. Local books and positions stay on your device. Account data and online progress are managed by Weixin Read.
+
+## Development
+
+Install Node.js 24, stable Rust and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+
+```sh
+npm ci
+npm start
+```
+
+Run `npm run lint`, `npm run build` and `cargo test --manifest-path src-tauri/Cargo.toml` to check the frontend and import logic.
+
+On macOS, `npm run pack-mac` produces an ad hoc signed, unnotarized app in `src-tauri/target/release/bundle/macos/`. Use `npm run pack-win` on Windows.

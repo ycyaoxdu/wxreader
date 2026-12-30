@@ -1,0 +1,13 @@
+{
+  "bundle": {
+    "fileAssociations": [
+      {
+        "ext": ["epub"],
+        "contentTypes": ["org.idpf.epub-container"],
+        "name": "EPUB 电子书",
+        "role": "Viewer",
+        "rank": "Alternate"
+      }
+    ]
+  }
+}
