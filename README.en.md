@@ -24,7 +24,9 @@ On macOS, copies are kept in `~/Library/Application Support/com.electron.wx-read
 
 ### Chameleon mode
 
-Click **变色龙** on the shelf or the layers icon in the local reader. Press **⌘ Shift B** to toggle the effect or **⌘ Shift ,** to open its settings. The desktop and windows behind the reader show through in real time without screen recording. Transparency starts at 25% and goes up to 60%. Setting it to 0% disables the effect and remembers the previous level.
+Click **变色龙** on the shelf or the layers icon in the local reader. Press **⌘ Shift B** to toggle the effect or **⌘ Shift ,** to open its settings. The desktop and windows behind the reader show through in real time without screen recording. Transparency starts at 25%. Setting it to 0% disables the effect and remembers the previous level. At 100%, the background tint is fully transparent. Text protection and blur still follow their own settings.
+
+On supported Macs, **背景模糊度** blurs only the desktop and windows behind the reader. It starts at 40%. Raise it toward 100% to soften distracting text or set it to 0% for a clear view. Blur and transparency are saved separately. The slider is hidden if the private macOS window API is unavailable.
 
 Text protection (**正文保护**) is on by default. It softens the background under EPUB, TXT and online text. PDF pages stay opaque. The online home page and reader use the same settings as the local window. Consider switching off the effect when sharing your screen.
 

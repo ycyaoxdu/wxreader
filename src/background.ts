@@ -4,12 +4,16 @@ const panel = document.querySelector<HTMLDialogElement>('#background-settings')!
 const enabled = document.querySelector<HTMLInputElement>('#chameleon')!;
 const slider = document.querySelector<HTMLInputElement>('#transparency')!;
 const amount = document.querySelector<HTMLOutputElement>('#amount')!;
+const blurSetting = document.querySelector<HTMLElement>('#blur-setting')!;
+const blurSlider = document.querySelector<HTMLInputElement>('#blur')!;
+const blurAmount = document.querySelector<HTMLOutputElement>('#blur-amount')!;
 const protect = document.querySelector<HTMLInputElement>('#protect-text')!;
 const triggers = document.querySelectorAll<HTMLButtonElement>('.appearance');
 const root = document.documentElement;
 
 // Retain the last nonzero value when the mode is switched off.
 slider.value = localStorage.getItem('transparency') ?? '25';
+blurSlider.value = localStorage.getItem('blur-strength') ?? blurSlider.defaultValue;
 let lastValue = slider.valueAsNumber || 25;
 enabled.checked = localStorage.getItem('chameleon') === 'true';
 protect.checked = localStorage.getItem('protect-text') !== 'false';
@@ -20,14 +24,20 @@ function apply() {
   slider.value = String(transparency);
   amount.value = transparency + '%';
   slider.setAttribute('aria-valuetext', amount.value);
+  blurSlider.disabled = !enabled.checked;
+  blurAmount.value = blurSlider.value + '%';
+  blurSlider.setAttribute('aria-valuetext', blurAmount.value);
   root.classList.toggle('chameleon', enabled.checked);
   root.style.setProperty('--transparency', amount.value);
   root.style.setProperty('--protection', protection + '%');
-  invoke('set_background', { transparency, protection }).catch(console.error);
+  invoke<boolean>('set_background', { transparency, protection, blur: blurSlider.valueAsNumber })
+    .then((available) => (blurSetting.hidden = !available))
+    .catch(console.error);
 }
 
 function save() {
   localStorage.setItem('transparency', String(lastValue));
+  localStorage.setItem('blur-strength', blurSlider.value);
   localStorage.setItem('chameleon', String(enabled.checked));
   localStorage.setItem('protect-text', String(protect.checked));
   apply();
@@ -56,6 +66,7 @@ panel.onclick = (event) => {
 };
 panel.onkeydown = (event) => event.stopPropagation();
 enabled.onchange = protect.onchange = save;
+blurSlider.oninput = save;
 slider.oninput = () => {
   enabled.checked = slider.valueAsNumber > 0;
   if (enabled.checked) lastValue = slider.valueAsNumber;

@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod blur;
 mod library;
 
 use std::{path::PathBuf, sync::Mutex};
@@ -19,6 +20,20 @@ const HOME: &str = "https://weread.qq.com/";
 struct Background {
     transparency: u8,
     protection: u8,
+    blur: u8,
+}
+
+impl Background {
+    fn new(transparency: u8, protection: u8, blur: u8) -> Result<Self, String> {
+        if transparency > 100 || protection > 100 || blur > 100 {
+            return Err("无效的背景设置".into());
+        }
+        Ok(Self {
+            transparency,
+            protection,
+            blur: if transparency == 0 { 0 } else { blur },
+        })
+    }
 }
 
 fn apply_online_background(win: &WebviewWindow) -> tauri::Result<()> {
@@ -30,18 +45,34 @@ fn apply_online_background(win: &WebviewWindow) -> tauri::Result<()> {
 }
 
 #[tauri::command]
-fn set_background(window: WebviewWindow, transparency: u8, protection: u8) -> Result<(), String> {
-    if window.label() != "main" || transparency > 60 || protection > 100 {
-        return Err("无效的背景设置".into());
+fn set_background(
+    window: WebviewWindow,
+    transparency: u8,
+    protection: u8,
+    blur: u8,
+) -> Result<bool, String> {
+    if window.label() != "main" {
+        return Err("仅本地书架可以更改背景设置".into());
     }
-    *window.state::<Mutex<Background>>().lock().unwrap() = Background {
-        transparency,
-        protection,
+    let bg = Background::new(transparency, protection, blur)?;
+    let previous = {
+        let state = window.state::<Mutex<Background>>();
+        let mut current = state.lock().unwrap();
+        std::mem::replace(&mut *current, bg)
     };
-    if let Some(online) = window.get_webview_window("online") {
-        apply_online_background(&online).map_err(|err| err.to_string())?;
+    let online = window.get_webview_window("online");
+    if bg.blur != previous.blur {
+        blur::apply(&window, bg.blur);
+        if let Some(online) = &online {
+            blur::apply(online, bg.blur);
+        }
     }
-    Ok(())
+    if let Some(online) = online {
+        if bg.transparency != previous.transparency || bg.protection != previous.protection {
+            apply_online_background(&online).map_err(|err| err.to_string())?;
+        }
+    }
+    Ok(blur::available())
 }
 
 fn focus(win: &WebviewWindow) -> tauri::Result<()> {
@@ -56,7 +87,8 @@ fn show_online(app: &AppHandle) -> tauri::Result<()> {
     }
     let handle = app.clone();
     let style = serde_json::to_string(include_str!("../../src/compact.css")).unwrap();
-    WebviewWindowBuilder::new(app, "online", WebviewUrl::External(HOME.parse().unwrap()))
+    let url = WebviewUrl::External(HOME.parse().unwrap());
+    let online = WebviewWindowBuilder::new(app, "online", url)
         .title("微信读书 · 在线")
         .inner_size(1120., 800.)
         .transparent(true)
@@ -85,6 +117,10 @@ fn show_online(app: &AppHandle) -> tauri::Result<()> {
                 ),
         )
         .build()?;
+    let strength = app.state::<Mutex<Background>>().lock().unwrap().blur;
+    if strength > 0 {
+        blur::apply(&online, strength);
+    }
     Ok(())
 }
 
@@ -220,4 +256,25 @@ fn main() {
                 open_epubs(_app, urls);
             }
         });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Background;
+
+    #[test]
+    fn full_transparency_preserves_protection_and_blur() {
+        let bg = Background::new(100, 70, 40).unwrap();
+        assert_eq!((bg.transparency, bg.protection, bg.blur), (100, 70, 40));
+        assert!(Background::new(101, 70, 40).is_err());
+    }
+
+    #[test]
+    fn blur_requires_a_translucent_window_and_can_be_disabled_separately() {
+        assert_eq!(Background::new(0, 70, 40).unwrap().blur, 0);
+        assert_eq!(Background::new(25, 70, 0).unwrap().blur, 0);
+        assert_eq!(Background::new(25, 70, 40).unwrap().blur, 40);
+        assert_eq!(Background::new(60, 0, 100).unwrap().blur, 100);
+        assert!(Background::new(25, 70, 101).is_err());
+    }
 }

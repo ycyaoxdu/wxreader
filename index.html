@@ -90,7 +90,11 @@
         <input type="checkbox" role="switch" id="chameleon" autofocus />
       </label>
       <label class="setting" for="transparency">背景透明度 <output id="amount" for="transparency"></output></label>
-      <input type="range" min="0" max="60" step="5" id="transparency" value="0" />
+      <input type="range" min="0" max="100" step="5" id="transparency" value="0" />
+      <div id="blur-setting" hidden>
+        <label class="setting" for="blur">背景模糊度 <output id="blur-amount" for="blur"></output></label>
+        <input type="range" min="0" max="100" step="5" id="blur" value="40" />
+      </div>
       <label class="setting">
         正文保护
         <input type="checkbox" role="switch" id="protect-text" checked />

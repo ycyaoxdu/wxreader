@@ -3976,6 +3976,8 @@ dependencies = [
 name = "wx-read"
 version = "0.3.0"
 dependencies = [
+ "libc",
+ "objc2-app-kit",
  "serde_json",
  "tauri",
  "tauri-build",
