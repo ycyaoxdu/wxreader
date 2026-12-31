@@ -22,6 +22,12 @@ Drop EPUB, PDF or TXT files into the window or use **⌘ O**. A single import op
 
 On macOS, copies are kept in `~/Library/Application Support/com.electron.wx-read/books/`. Local books and positions stay on your device. Account data and online progress are managed by Weixin Read.
 
+### Chameleon mode
+
+Click **变色龙** on the shelf or the layers icon in the local reader. Press **⌘ Shift B** to toggle the effect or **⌘ Shift ,** to open its settings. The desktop and windows behind the reader show through in real time without screen recording. Transparency starts at 25% and goes up to 60%. Setting it to 0% disables the effect and remembers the previous level.
+
+Text protection (**正文保护**) is on by default. It softens the background under EPUB, TXT and online text. PDF pages stay opaque. The online home page and reader use the same settings as the local window. Consider switching off the effect when sharing your screen.
+
 ## Development
 
 Install Node.js 24, stable Rust and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).

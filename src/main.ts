@@ -1,4 +1,5 @@
 import './style.css';
+import { openBackgroundSettings, toggleChameleon } from './background';
 import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { open, confirm } from '@tauri-apps/plugin-dialog';
@@ -267,7 +268,12 @@ async function init() {
     byId('drop').hidden = payload.type !== 'enter' && payload.type !== 'over';
     if (payload.type === 'drop') importBooks(payload.paths).catch(report);
   });
-  await win.listen<string>('reader-menu', ({ payload }) => (payload === 'import' ? choose() : home()));
+  await win.listen<string>('reader-menu', ({ payload }) => {
+    if (payload === 'chameleon') return toggleChameleon();
+    if (payload === 'appearance') return openBackgroundSettings();
+    if (payload === 'import') return choose();
+    if (payload === 'shelf') home();
+  });
   await win.listen<string[]>('import-books', ({ payload }) => importBooks(payload).catch(report));
   await refresh();
   await win.listen('books-opened', () => receiveBooks().catch(report));

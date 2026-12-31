@@ -7,12 +7,42 @@ use tauri_plugin_fs::FsExt;
 
 use tauri::{
     menu::{Menu, MenuItem, Submenu},
-    webview::NewWindowResponse,
+    webview::{NewWindowResponse, PageLoadEvent},
     AppHandle, DragDropEvent, Emitter, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder,
     WindowEvent,
 };
 
 const HOME: &str = "https://weread.qq.com/";
+
+// The local window owns the preferences. Only send bounded numbers to the website.
+#[derive(Default, Clone, Copy)]
+struct Background {
+    transparency: u8,
+    protection: u8,
+}
+
+fn apply_online_background(win: &WebviewWindow) -> tauri::Result<()> {
+    let bg = *win.state::<Mutex<Background>>().lock().unwrap();
+    win.eval(format!(
+        "window.dispatchEvent(new CustomEvent('wx-background', {{detail: [{}, {}]}}))",
+        bg.transparency, bg.protection
+    ))
+}
+
+#[tauri::command]
+fn set_background(window: WebviewWindow, transparency: u8, protection: u8) -> Result<(), String> {
+    if window.label() != "main" || transparency > 60 || protection > 100 {
+        return Err("无效的背景设置".into());
+    }
+    *window.state::<Mutex<Background>>().lock().unwrap() = Background {
+        transparency,
+        protection,
+    };
+    if let Some(online) = window.get_webview_window("online") {
+        apply_online_background(&online).map_err(|err| err.to_string())?;
+    }
+    Ok(())
+}
 
 fn focus(win: &WebviewWindow) -> tauri::Result<()> {
     win.show()?;
@@ -29,6 +59,14 @@ fn show_online(app: &AppHandle) -> tauri::Result<()> {
     WebviewWindowBuilder::new(app, "online", WebviewUrl::External(HOME.parse().unwrap()))
         .title("微信读书 · 在线")
         .inner_size(1120., 800.)
+        .transparent(true)
+        .on_page_load(|win, event| {
+            if event.event() == PageLoadEvent::Finished
+                && event.url().host_str() == Some("weread.qq.com")
+            {
+                let _ = apply_online_background(&win);
+            }
+        })
         .on_navigation(|url| url.scheme() == "https")
         .on_new_window(move |url, _| {
             if url.scheme() == "https" && url.host_str() == Some("weread.qq.com") {
@@ -38,7 +76,14 @@ fn show_online(app: &AppHandle) -> tauri::Result<()> {
             }
             NewWindowResponse::Deny
         })
-        .initialization_script(include_str!("online.js").replace("__COMPACT_CSS__", &style))
+        .initialization_script(
+            include_str!("online.js")
+                .replace("__COMPACT_CSS__", &style)
+                .replace(
+                    "__BACKGROUND_CSS__",
+                    &serde_json::to_string(include_str!("online-background.css")).unwrap(),
+                ),
+        )
         .build()?;
     Ok(())
 }
@@ -97,10 +142,12 @@ fn open_epubs(app: &AppHandle, urls: Vec<tauri::Url>) {
 fn main() {
     tauri::Builder::default()
         .manage(PendingBooks::default())
+        .manage(Mutex::new(Background::default()))
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             open_online,
+            set_background,
             library::import_book,
             take_opened_books
         ])
@@ -111,6 +158,8 @@ fn main() {
                 ("shelf", "本地书架", "CmdOrCtrl+1"),
                 ("import", "导入书籍…", "CmdOrCtrl+O"),
                 ("online", "微信读书", "CmdOrCtrl+2"),
+                ("chameleon", "切换变色龙模式", "CmdOrCtrl+Shift+B"),
+                ("appearance", "背景设置…", "CmdOrCtrl+Shift+,"),
                 ("compact", "切换在线简洁模式", "CmdOrCtrl+Shift+L"),
                 ("back", "在线返回", "CmdOrCtrl+["),
                 ("reload", "刷新在线页面", "CmdOrCtrl+R"),
@@ -123,7 +172,10 @@ fn main() {
         .on_menu_event(|app, event| {
             let id = event.id().as_ref();
             match id {
-                "shelf" | "import" => {
+                "chameleon" => {
+                    let _ = app.emit_to("main", "reader-menu", id);
+                }
+                "shelf" | "import" | "appearance" => {
                     if let Some(main) = app.get_webview_window("main") {
                         let _ = focus(&main);
                         let _ = main.emit("reader-menu", id);

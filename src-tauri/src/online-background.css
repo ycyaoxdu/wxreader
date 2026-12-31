@@ -1,0 +1,23 @@
+/* Limit translucent surfaces to known layouts. Search panels, covers and dialogs keep their original fill. */
+:is(html, body):has(.wr_index_page_wrapper, .readerChapterContent_container, .readerContent .app_content),
+.wr_horizontalReader_app_content:has(.readerChapterContent_container) {
+  background-color: transparent !important;
+}
+.wr_index_page_wrapper {
+  background-color: rgb(244 245 247 / var(--wx-opacity)) !important;
+}
+.readerChapterContent_container,
+.readerContent:has(.app_content) {
+  --wx-surround: 38 38 40;
+  --wx-paper: 28 28 29;
+  background-color: rgb(var(--wx-surround) / var(--wx-opacity)) !important;
+}
+.wr_whiteTheme .readerChapterContent_container,
+.wr_whiteTheme .readerContent {
+  --wx-surround: 244 245 247;
+  --wx-paper: 255 255 255;
+}
+.readerChapterContent_container .readerChapterContent,
+.readerContent .app_content {
+  background-color: rgb(var(--wx-paper) / var(--wx-protection)) !important;
+}

@@ -10,7 +10,6 @@
   --muted: #718194;
   --line: #dee5ec;
   --accent: #157bce;
-  color-scheme: light;
 }
 :root.dark {
   --bg: #1c2026;
@@ -19,7 +18,6 @@
   --muted: #9baabc;
   --line: #363e48;
   --accent: #69baff;
-  color-scheme: dark;
 }
 * {
   box-sizing: border-box;
@@ -28,9 +26,13 @@
   display: none !important;
 }
 body {
+  color-scheme: light;
   background: var(--bg);
   color: var(--ink);
   margin: 0;
+}
+:root.dark body {
+  color-scheme: dark;
 }
 button,
 select,
@@ -326,7 +328,7 @@ canvas {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .quiet .bar:not(:hover, :has(:focus-visible)) {
+  body:not(:has(#background-settings[open])) .quiet .bar:not(:hover, :has(:focus-visible)) {
     opacity: 0;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -334,4 +336,117 @@ canvas {
       transition: opacity 0.2s;
     }
   }
+}
+
+/* Tint just the window surfaces. The compositor still paints text and images at full opacity. */
+.chameleon body {
+  background: transparent;
+  --muted: #35495e;
+}
+.chameleon.dark body {
+  --muted: #d0dce8;
+}
+.chameleon #library {
+  display: flow-root;
+  min-height: 100vh;
+  background: color-mix(in srgb, var(--bg), transparent var(--transparency));
+}
+.chameleon .top,
+.chameleon .bar {
+  background: color-mix(in srgb, var(--paper) 76%, transparent);
+}
+.chameleon #empty {
+  background: color-mix(in srgb, var(--paper) 36%, transparent);
+}
+.chameleon .wrap {
+  text-shadow: 0 0 4px var(--bg);
+}
+.chameleon .cover {
+  text-shadow: none;
+}
+.chameleon #reader {
+  background: color-mix(in srgb, var(--paper), transparent var(--transparency));
+}
+.chameleon #page:not(.pdf) {
+  min-height: 100%;
+  background: color-mix(in srgb, var(--paper) var(--protection), transparent);
+}
+.top .appearance {
+  margin-left: auto;
+  margin-right: 8px;
+  color: var(--muted);
+}
+.chameleon .appearance {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+#background-settings {
+  position: fixed;
+  margin: 0;
+  left: auto;
+  right: clamp(12px, var(--anchor), 100vw - 298px);
+  bottom: auto;
+  width: 286px;
+  max-width: calc(100vw - 24px);
+  padding: 18px 20px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow:
+    0 12px 40px #132c4921,
+    0 2px 6px #132c490a;
+  font-size: 14px;
+}
+#background-settings::backdrop {
+  background: transparent;
+}
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.setting:first-child {
+  font-size: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+#amount {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+#transparency {
+  width: 100%;
+  margin: 12px 0 18px;
+}
+.setting input {
+  appearance: none;
+  margin: 0;
+  border-radius: 12px;
+  padding: 3px;
+  width: 36px;
+  background: #8996a7;
+}
+.setting input:checked {
+  background: #137dce;
+}
+.setting input::before {
+  content: '';
+  display: block;
+  background: #fff;
+  box-shadow: 0 1px 3px #0002;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+}
+.setting input:checked::before {
+  transform: translateX(14px);
+}
+#background-settings p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
 }
